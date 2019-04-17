@@ -1,0 +1,137 @@
+Documentation of AWS Amplify authentication , React & Cognito
+ 
+Before start need to familiar with   
+
+Node
+NPM
+React js
+Amplify framework
+Aws cognito ( IAM [identity access manager] )
+
+***************************************************************************
+
+Step 1. INSTALL NODEJS
+
+Since React is a JavaScript library, it requires to have Nodejs(A JavaScript runtime) installed. 10.x is the current latest version of Node. Installation of Node.js can be done using the below command.
+
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+Step 2. INSTALL NPM
+
+NPM(Node Package Manager) is needed to create a react app and it will be installed with the Nodejs installation itself. However, can install the latest version for npm using the below command.
+
+sudo npm install npm@latest -g
+
+Step 3. INSTALL REACT
+
+Now  install React using npm. Don’t need to worry about the complexity of React installation. create-react-app npm package will take care of it.
+
+npm install -g create-react-app
+
+Step 4. CREATE A NEW REACT PROJECT
+
+After successful installation of React, create a new app using create-react-app. Iot is the name I choose for my project
+
+create-react-app iot
+
+Step 5. GO TO PROJECT DIRECTORY 
+
+Iot is the name of project
+
+cd iot
+
+Step 6. INSTALL AMPLIFY & CONFIGURATION
+
+Install and configure the Amplify CLI. 
+Configures the AWS access credentials, AWS Region and sets up a new AWS User Profile. ( if haveing access ID & access key use this command or escape this ) 
+
+npm install -g @aws-amplify/cli
+amplify configure
+
+Step 7. Initialize Amplify in React JS project
+Initializes a new project, sets up deployment resources in the cloud and prepares project for Amplify.
+
+amplify init
+
+Note : aws ask some configuration during Initialize
+
+Enter a name for the project iot
+? Enter a name for the environment dev
+? Choose your default editor: Visual Studio Code
+? Choose the type of app that you're building javascript
+Please tell us about your project
+? What javascript framework are you using react
+? Source Directory Path:  src
+? Distribution Directory Path: build
+? Build Command:  npm run-script build
+? Start Command: npm run-script start
+
+	
+aws region => select aws region from aws profile as configured in aws profile
+IAM user  => enter a user ( after hit enter it will goes to aws console web and set user what enter in terminal. )  [ Do next & next , it will gives access Id & secret access key ] 
+assess id => copy from web access id and paste on terminal
+secret access key
+
+Hit y for all next
+It will take a time for IAM role.
+
+
+Step 8. Add Authorization Feature from amplify 
+
+Adds auth cloud features to app
+
+amplify add auth
+
+Note : Choose => yes
+
+Aws-exports.js file will create after that
+
+Step 9. Do some Code for authentication in App.js
+
+Import two class
+
+import { withAuthenticator } from 'aws-amplify-react';
+import { Analytics } from 'aws-amplify'
+
+&& at the bottom update code
+ 
+export default withAuthenticator(App);
+ 
+
+Step 10: Start Server for local host
+
+npm start
+
+
+Step 11. Push to amplify
+
+Provisions cloud resources with the latest local developments. The 'no-gql-override' flag does not automatically compile annotated GraphQL schema and will override local AppSync resolvers and templates.
+
+amplify push
+
+Choose => y
+
+Successfully update all resources to cloud.
+
+Step 12. To live it in S3 bucket
+
+add hosting
+
+Select s3 bucket
+
+HOSTED SUCCESSFULLY
+References :
+
+https://github.com/aws-amplify/amplify-cli
+https://aws-amplify.github.io/docs/js/react
+https://www.youtube.com/watch?v=uiTQL7Ne8rY
+https://aws-amplify.github.io/docs/js/start
+
+
+
+***************************************************************************
+END
+***************************************************************************
+
+
